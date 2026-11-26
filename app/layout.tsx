@@ -4,6 +4,7 @@ import './globals.css';
 import FloatingCall from '@/components/FloatingCall';
 import ChatWidget from '@/components/ChatWidget';
 
+import Script from "next/script";
 const playfair = Playfair_Display({
   subsets: ['latin'],
   display: 'swap',
@@ -103,6 +104,13 @@ export default function RootLayout({
         {children}
         <FloatingCall />
         <ChatWidget />
+              {/* GHL External Tracking (Settings > External Tracking) */}
+        <Script
+          id="ghl-external-tracking"
+          src="https://link.msgsndr.com/js/external-tracking.js"
+          data-tracking-id="tk_acda0a8f2a804d799d02c31b3b082157"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
