@@ -614,7 +614,7 @@ export const SERVICES: SeoService[] = [
     slug: 'firewood-delivery',
     category: 'seasoned firewood delivery',
     description:
-      'Seasoned hardwood, split and ready to burn, delivered straight to your door.',
+      'Seasoned hardwood, split and ready to burn, delivered to your door — available only in September and October.',
     images: [FW.splitStack, FW.stackedWall, FW.againstHouse, FW.seasonedEnds],
     idealFor:
       'homeowners with a wood stove, fireplace or fire pit who want dry hardwood on hand before the cold sets in',
@@ -625,12 +625,13 @@ export const SERVICES: SeoService[] = [
       'Hauling and stacking it yourself, one carload at a time.',
     ],
     benefits: [
+      'Firewood is available only in September and October',
       'Properly seasoned hardwood — split and dried, not green',
       'Honest measure you can stack and check yourself',
       'Delivered to your driveway or woodpile',
       'Local wood, so you are not trucking pests in from out of state',
       'Oak, maple, ash and birch that burn hot and long',
-      'Order ahead for the season or top off mid-winter',
+      'Order during the September–October firewood window',
     ],
     offerings: [
       'Seasoned hardwood by the cord',
@@ -644,9 +645,10 @@ export const SERVICES: SeoService[] = [
       { title: 'Tell us how you burn', desc: 'Wood stove, fireplace or fire pit — we size the order to how much you actually go through.' },
       { title: 'We load and deliver', desc: 'Seasoned hardwood loaded and brought to your property on a day that works for you.' },
       { title: 'Drop or stack', desc: 'We dump it where you want it, or stack the pile for you if you would rather not.' },
-      { title: 'Top off anytime', desc: 'Running low mid-season? Call and we add another load before the next cold stretch.' },
+      { title: 'Order in Sept–Oct', desc: 'Firewood is available only in September and October, so call during that window to book your load.' },
     ],
     faqs: [
+      { q: 'When is firewood available?', a: 'Only in September and October. We do not deliver firewood the rest of the year, so if you still need wood, call us during those two months.' },
       { q: 'What does “seasoned” actually mean?', a: 'It means the wood has been split and air-dried long enough to get its moisture down around 20% or less. Seasoned wood lights easily and burns hot and clean; green wood hisses, smokes and leaves creosote in your chimney.' },
       { q: 'How much is a cord?', a: 'A full cord is 128 cubic feet — a stack roughly 4 ft high by 4 ft deep by 8 ft long. We also deliver half cords if you burn less or are short on space.' },
       { q: 'Can you stack it for me?', a: 'Yes. By default we drop the load where you want it, but we can stack the pile for you — just ask when you order.' },
