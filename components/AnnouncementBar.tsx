@@ -19,10 +19,10 @@ export default function AnnouncementBar() {
         {/* The full sentence overflows a 390px phone, so small screens get the
             same message without the lead-in. */}
         <span className="sm:hidden">
-          Seasoned firewood ready to be delivered
+          Firewood available only Sept & Oct
         </span>
         <span className="hidden sm:inline">
-          We now have seasoned firewood ready to be delivered
+          Seasoned firewood is available only in September and October
         </span>
         <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
       </div>

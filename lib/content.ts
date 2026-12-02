@@ -167,12 +167,14 @@ export const services: Service[] = [
       'https://images.pexels.com/photos/4148362/pexels-photo-4148362.jpeg?auto=compress&cs=tinysrgb&w=1600',
     imagePosition: 'center',
     imageAlt: 'seasoned-split-hardwood-firewood-delivery-hudson-massachusetts-tavares',
-    tagline: 'Seasoned firewood, ready to be delivered.',
+    tagline: 'Seasoned firewood — available only in September and October.',
     intro: [
+      'Firewood season: we deliver firewood only in September and October. If you are still asking about firewood, this is the window — call us in those two months to book your delivery.',
       'Seasoned hardwood, split and stacked to dry, delivered to homes around Hudson, MA. It lights easily and burns hot and clean — none of the hissing and smoking you get from green wood that was cut too recently.',
-      'Order a full cord or a half cord, have it dropped where you want it, and we can stack the pile for you if you would rather not. Running low in the middle of winter? Call and we bring another load before the next cold stretch.',
+      'Order a full cord or a half cord, have it dropped where you want it, and we can stack the pile for you if you would rather not. Firewood is available only during September and October, so order early.',
     ],
     features: [
+      'Available only in September and October',
       'Seasoned hardwood — oak, maple, ash and birch',
       'Full and half-cord deliveries',
       'Honest measure, no short loads',
