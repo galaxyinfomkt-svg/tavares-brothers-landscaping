@@ -5,6 +5,7 @@ import FloatingCall from '@/components/FloatingCall';
 import ChatWidget from '@/components/ChatWidget';
 
 import Script from "next/script";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 const playfair = Playfair_Display({
   subsets: ['latin'],
   display: 'swap',
@@ -111,6 +112,7 @@ export default function RootLayout({
           data-tracking-id="tk_acda0a8f2a804d799d02c31b3b082157"
           strategy="afterInteractive"
         />
+        <GoogleAnalytics />
       </body>
     </html>
   );
