@@ -1,0 +1,49 @@
+{
+ "meta": "Lawn maintenance for Medfield, MA neighborhoods built in the 1960s and 1970s: weekly or bi-weekly mowing, edging, trimming and blow-off, month by month.",
+ "answer": "Tavares Brothers handles lawn maintenance in Medfield on weekly or bi-weekly visits: mowing, string-line edging, trimming, and blowing off walks and drives, with the cutting height moved through the season. Most Medfield homes are owner-occupied single-family houses from the postwar decades, so the typical job is a full front and back lawn kept to the same standard all year.",
+ "sections": [
+  {
+   "heading": "The Medfield lot",
+   "paragraphs": [
+    "The Census counts 4,820 homes in Medfield, 81 percent of them single-family and 86 percent owner-occupied. The typical house dates to 1970: 27 percent were built before 1960 and 64 percent before 1980, which puts more than a third of the town's housing in the 1960s and 1970s. Houses of that era usually came with lawn front and back, a paved drive and foundation beds, and much of that turf has been in the ground for half a century.",
+    "Old lawns like these have settled into their lot. Low spots hold water, edges along the drive have widened, and trees that were saplings when the house went up now shade out the grass beneath them. Regular maintenance does not fix all of that, but it stops it getting worse and keeps the lot looking cared for between bigger projects."
+   ]
+  },
+  {
+   "heading": "A Medfield maintenance year",
+   "paragraphs": [
+    "Medfield sits at about 186 feet, with around 129 frost nights a year and 49 inches of precipitation in NOAA's 1991-2020 normals. A season of visits usually runs like this:"
+   ],
+   "bullets": [
+    "April: first visits once the ground firms; the first cut cleans up winter damage and resets the edges along drive and walk.",
+    "May and June: weekly mowing is usually needed on sunny lawns as growth peaks; height held near 3 inches.",
+    "July and August: deck raised toward 3.5 inches so the grass shades its roots in heat; bi-weekly often enough in dry spells.",
+    "September and October: growth picks up again with cool nights; edging and blow-off keep leaves and clippings off walks.",
+    "Late fall: final cuts taken a little lower so the lawn does not go into winter long and matted."
+   ]
+  },
+  {
+   "heading": "Around the town center districts",
+   "paragraphs": [
+    "Medfield has five local historic districts, including the Medfield Town Center Historic District and the John Metcalf Historic District, and the state inventory lists 478 recorded buildings, the oldest dated 1650. Colonial Revival, Queen Anne and Greek Revival lead the count. Older houses near the center often have a lawn running to a public sidewalk, and a straight string-line edge along it is the detail people notice first.",
+    "Routine mowing and edging do not change a property, so no district approval is involved. Bigger changes to street-facing plantings are a question for the town."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Our backyard lawn is mostly shade now. Should it be on the same schedule as the front?",
+   "a": "Usually it is cut on the same visit, but at the higher end of the height range. Shaded grass grows slower and needs the extra leaf to stay thick."
+  },
+  {
+   "q": "What is the difference between maintenance and just mowing?",
+   "a": "Maintenance adds string-line edging, trimming and blow-off to every visit. The full description is on the [lawn maintenance service page](/services/lawn-maintenance); mow-only service is on the [lawn mowing page](/services/lawn-mowing)."
+  },
+  {
+   "q": "How far is Medfield from Tavares, and how do I get an estimate?",
+   "a": "Medfield center is about 19 miles southeast of the yard in Hudson. Ariadna takes estimate requests at (978) 562-1048, and estimates are free and written. The [Medfield page](/medfield) has more on the town."
+  }
+ ],
+ "sources": "US Census ACS 2020-2024 (B25024, B25003, B25034, B25035); NOAA RCC-ACIS PRISM 1991-2020 normals; MACRIS via MassGIS; UMass Extension mowing height; Tavares Brothers.",
+ "updated": "2026-12-23"
+}

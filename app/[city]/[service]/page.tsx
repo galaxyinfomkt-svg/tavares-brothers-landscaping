@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowLeft,
   MapPin,
+  ShieldCheck,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -95,7 +96,7 @@ export default function CityServicePage({ params }: Params) {
     [
       `Our ${city.name} crews specialize in ${service.category} built for ${region.landscape}. The result is work that holds up, looks sharp, and saves you the hassle.`,
       `We bring the right equipment, materials and know-how to every ${city.name} property, so your ${service.shortName.toLowerCase()} is done right the first time. Ariadna answers every call and request without the run-around.`,
-      `From the first walkthrough to the final blow-off, ${city.name} homeowners get reliable, careful service — the same care we’d give our own property.`,
+      `From the first walkthrough to the final blow-off, ${city.name} homeowners get reliable, licensed and insured service — the same care we’d give our own property.`,
     ],
     seed + 's'
   );
@@ -104,7 +105,7 @@ export default function CityServicePage({ params }: Params) {
     ...service.faqs,
     {
       q: `Why choose Tavares Brothers for ${service.shortName.toLowerCase()} in ${city.name}?`,
-      a: `We’ve served ${city.name} and the ${city.region} region since 1994. We know how ${region.climate} affects local properties and tailor every ${service.category} job to ${city.name}.`,
+      a: `We’ve served ${city.name} and the ${city.region} region since 1994. We know how ${region.climate} affects local properties and tailor every ${service.category} job to ${city.name} — fully licensed, insured and trusted by your neighbors.`,
     },
   ];
 
@@ -211,6 +212,9 @@ export default function CityServicePage({ params }: Params) {
               {copy ? copy.meta : service.description}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-cream/85">
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-sage" /> Licensed &amp; insured
+              </span>
               <span className="inline-flex items-center gap-2">
                 Family-owned since 1994
               </span>

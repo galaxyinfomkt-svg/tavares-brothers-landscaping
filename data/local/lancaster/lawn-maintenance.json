@@ -1,0 +1,47 @@
+{
+ "meta": "Lancaster, MA lawn maintenance 7 miles from our Hudson yard: weekly or bi-weekly mowing, edging and trimming on yards with oil fills and propane tanks.",
+ "answer": "Tavares Brothers keeps Lancaster lawns on a weekly or bi-weekly schedule: mowing, string-line edging, trimming around obstacles, and walks and drives blown off before the crew leaves, with cutting height changed as the season moves. Lancaster is about 7 miles northwest of our Hudson yard, one of the closest towns we serve, and its yards come with a feature most suburban lawns lack: fuel equipment in the grass.",
+ "sections": [
+  {
+   "heading": "Mowing around the fuel",
+   "paragraphs": [
+    "Lancaster runs on delivered fuel. Census data shows 59 percent of homes heat with oil and another 16 percent with bottled gas, which together cover three out of four households. That means fill pipes along foundations, propane tanks set on pads in side yards, and a driveway path the delivery truck needs every winter.",
+    "Those fixtures shape the weekly visit. Trimming tight to a propane tank, its regulator and the line running to the house is careful hand work, not a pass with the mower deck. Fill caps and vent pipes near the ground are easy to clip. Tell the crew where every one of them is on the first visit, and keep the path to them clear of new beds or decorative stone."
+   ],
+   "bullets": [
+    "Point out tank locations, fill pipes and any buried line markers.",
+    "Say which side of the drive the delivery truck uses, so clippings and blown debris are not left there.",
+    "Ask for trim height to stay consistent around the tank pad so the lawn reads as one surface."
+   ]
+  },
+  {
+   "heading": "Village lawns and back-road lots",
+   "paragraphs": [
+    "The state inventory lists 516 Lancaster properties, and the most common recorded style is Federal, with 46 entries. Center Village and North Village are both National Register districts. Lawns around those older houses often meet stone walls, granite posts and long front fences, and a string line run against stone wears it down over years. Edging there is done by hand and kept slightly back.",
+    "Away from the villages, 82 percent of homes are single-family and most sit on wide lots. The work there is more about the long edges of the property: roadside strips, the line where lawn meets field or woods, and the drive."
+   ]
+  },
+  {
+   "heading": "How the Lancaster season runs",
+   "paragraphs": [
+    "NOAA 1991-2020 normals for town give about 137 frost nights a year, 29 days that never pass freezing and 47 inches of precipitation. Wet spring weeks push grass hard, which is when weekly visits pay off. In midsummer the cut is raised so the turf shades its own roots, and toward fall it is brought back down."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Can the crew trim right up against our propane tank?",
+   "a": "Yes, by hand. Ask that no mower be run against the pad and that the regulator and line be left untouched."
+  },
+  {
+   "q": "Is bi-weekly enough for a big Lancaster lot?",
+   "a": "In slow-growth stretches, often yes. In a wet spring, weekly keeps the grass from getting long enough to leave clumps."
+  },
+  {
+   "q": "Where can I read more?",
+   "a": "See [lawn maintenance](/services/lawn-maintenance) and our [Lancaster page](/lancaster). We also cover [Clinton](/clinton/lawn-maintenance) and [Bolton](/bolton/lawn-maintenance)."
+  }
+ ],
+ "sources": "US Census ACS 2020-2024 (B25040, B25024); NOAA RCC-ACIS 1991-2020 normals; MACRIS via MassGIS; Tavares Brothers.",
+ "updated": "2026-12-23"
+}

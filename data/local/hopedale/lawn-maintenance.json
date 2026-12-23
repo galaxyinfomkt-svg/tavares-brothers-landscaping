@@ -1,0 +1,48 @@
+{
+ "meta": "Lawn maintenance in Hopedale, MA on older, established lots: weekly or bi-weekly mowing, string-line edging, trimming and walk blow-off.",
+ "answer": "Tavares Brothers keeps Hopedale lawns on a weekly or bi-weekly schedule, and each visit covers mowing, string-line edging, trimming and blowing off walks and drives, with mowing height raised or lowered by season. About half of Hopedale's homes were built before 1960, so most visits here are on established yards where the edges and trim work matter as much as the cut.",
+ "sections": [
+  {
+   "heading": "Old lots, old edges",
+   "paragraphs": [
+    "The Census puts the typical Hopedale home at 1959, with 35 percent built before 1940 and 51 percent before 1960. Yards that old have lawns that were laid out generations ago around walks, steps, clotheslines and garages. Over decades, grass creeps over concrete, a walk loses a hand's width on each side, and the line between bed and lawn disappears.",
+    "Recovering that is mostly the first few visits. A string line cut along each walk and drive brings the original width back, and after that, routine edging every visit keeps it there. Ask for the first visit to be scoped as a reset if your edges have been neglected for a few years."
+   ]
+  },
+  {
+   "heading": "One visit, in order",
+   "paragraphs": [
+    "On a typical Hopedale lot a maintenance visit runs like this:"
+   ],
+   "bullets": [
+    "Trim first around fences, foundation, posts and the oil fill pipe. Oil heats about 65 percent of Hopedale homes, so many lots have one, and keeping grass clear of it helps the delivery driver.",
+    "Mow at about 3 to 3.5 inches, higher in midsummer heat and shade, a little lower for the last cuts in fall.",
+    "Edge walks, curb and drive with a string line so the lines stay straight.",
+    "Blow off walks, steps, drive and porch so nothing is tracked inside."
+   ]
+  },
+  {
+   "heading": "Shade, rain and Hopedale's calendar",
+   "paragraphs": [
+    "Established neighborhoods mean mature trees, and shaded turf grows slower and thinner than turf in full sun. Those lawns do better on a bi-weekly schedule at the higher mowing height. Sunny lots usually need weekly visits through May and June.",
+    "NOAA's 1991-2020 normals give Hopedale about 50 inches of precipitation and roughly 137 frost nights a year at around 288 feet. Wet stretches in spring can push a visit back when the ground is too soft to mow cleanly; ask how rain days are handled when you set up the schedule."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "My Bungalow has a narrow front lawn and a long side drive. Is bi-weekly enough?",
+   "a": "Often yes, especially if the lawn is shaded. Bungalow and English Revival are among the styles the state inventory records most in Hopedale. If the grass gets shaggy between visits in late spring, switch to weekly for those weeks."
+  },
+  {
+   "q": "Can you just mow, without the edging?",
+   "a": "A mow-only schedule is available as [lawn mowing](/services/lawn-mowing). Maintenance adds the string-line edging, trimming and blow-off described on the [lawn maintenance service page](/services/lawn-maintenance)."
+  },
+  {
+   "q": "Do you do maintenance in Upton and Bellingham too?",
+   "a": "Yes. See [lawn maintenance in Upton](/upton/lawn-maintenance) and [in Bellingham](/bellingham/lawn-maintenance), or the [Hopedale page](/hopedale) for more about the town. Hopedale is about 18 miles south of the Hudson yard. Ariadna answers at (978) 562-1048."
+  }
+ ],
+ "sources": "US Census ACS 2020-2024 (B25034, B25035, B25040); NOAA RCC-ACIS PRISM 1991-2020 normals; MACRIS via MassGIS; UMass Extension; Tavares Brothers.",
+ "updated": "2026-12-23"
+}

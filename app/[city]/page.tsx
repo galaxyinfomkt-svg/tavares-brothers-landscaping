@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Phone, ArrowRight, MapPin } from 'lucide-react';
+import { Phone, ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
@@ -98,6 +98,10 @@ export default function CityPage({ params }: Params) {
       q: `Do you offer free estimates in ${city.name}?`,
       a: `Absolutely. Every ${city.name} project starts with a free, no-obligation written estimate. Call ${business.phone} to get started.`,
     },
+    {
+      q: `Are your crews licensed and insured?`,
+      a: `Yes, every Tavares Brothers crew working in ${city.name} is fully licensed and insured.`,
+    },
   ];
 
   const faqLd = {
@@ -162,6 +166,9 @@ export default function CityPage({ params }: Params) {
                 : `Family-owned landscaping for ${city.name} homes and businesses since 1994 — lawn care, gardens, mulching, cleanups and more.`}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-cream/85">
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-sage" /> Licensed &amp; insured
+              </span>
               <span>Since 1994</span>
             </div>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
