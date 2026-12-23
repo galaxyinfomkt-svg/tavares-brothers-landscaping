@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Phone, ArrowRight, MapPin, ShieldCheck, Star } from 'lucide-react';
+import { Phone, ArrowRight, MapPin } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
+import LocalBody from '@/components/LocalBody';
+import { getCityCopy } from '@/lib/local-content';
 import {
   STATE,
   STATE_ABBR,
@@ -30,7 +32,8 @@ export function generateMetadata({ params }: Params): Metadata {
   if (!city) return { title: 'Not Found' };
 
   const title = `Landscaping in ${city.name}, ${STATE_ABBR} | Lawn Care & More | Tavares Brothers`;
-  const description = `Professional landscaping in ${city.name}, ${STATE}. Lawn care, gardening, mulching, cleanups & commercial landscaping. Family-owned since 1994. Free estimates — ${business.phone}.`;
+  const copy = getCityCopy(city.slug);
+  const description = copy?.meta ?? `Professional landscaping in ${city.name}, ${STATE}. Lawn care, gardening, mulching, cleanups & commercial landscaping. Family-owned since 1994. Free estimates — ${business.phone}.`;
   const url = `${BASE_URL}/${city.slug}`;
 
   return {
@@ -62,12 +65,13 @@ export default function CityPage({ params }: Params) {
   const nearby = getNearbyCities(city, 8);
   const heroImage = SERVICES[0].images[0];
   const seed = city.slug;
+  const copy = getCityCopy(city.slug);
 
   const intro = pick(
     [
       `${city.name} homeowners trust Tavares Brothers Landscaping to keep their properties looking their best. In the ${city.region} region of ${STATE}, yards here contend with ${region.climate}, so dependable, professional care makes all the difference.`,
       `Set among ${region.landscape}, ${city.name} is exactly the kind of community Tavares Brothers has served since 1994. From weekly lawn care to full landscaping, we tailor our work to local conditions.`,
-      `For more than 25 years, Tavares Brothers has cared for lawns and gardens across ${city.name} and the wider ${city.region} area — bringing reliable crews, fair pricing and a perfect 5.0 rating to every property.`,
+      `For more than 25 years, Tavares Brothers has cared for lawns and gardens across ${city.name} and the wider ${city.region} area — bringing reliable crews and fair pricing to every property.`,
     ],
     seed
   );
@@ -81,7 +85,7 @@ export default function CityPage({ params }: Params) {
     seed + '2'
   );
 
-  const cityFaqs = [
+  const cityFaqs = copy ? copy.faqs : [
     {
       q: `Does Tavares Brothers serve ${city.name}, ${STATE_ABBR}?`,
       a: `Yes — we serve ${city.name} and the surrounding ${city.region} region with full landscaping, lawn care and seasonal services. We've worked in the area since 1994.`,
@@ -93,10 +97,6 @@ export default function CityPage({ params }: Params) {
     {
       q: `Do you offer free estimates in ${city.name}?`,
       a: `Absolutely. Every ${city.name} project starts with a free, no-obligation written estimate. Call ${business.phone} to get started.`,
-    },
-    {
-      q: `Are your crews licensed and insured?`,
-      a: `Yes, every Tavares Brothers crew working in ${city.name} is fully licensed and insured.`,
     },
   ];
 
@@ -157,16 +157,11 @@ export default function CityPage({ params }: Params) {
               Landscaping &amp; Lawn Care in {city.name}, {STATE_ABBR}
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-cream/90">
-              Family-owned landscaping for {city.name} homes and businesses since
-              1994 — lawn care, gardens, mulching, cleanups and more.
+              {copy
+                ? copy.meta
+                : `Family-owned landscaping for ${city.name} homes and businesses since 1994 — lawn care, gardens, mulching, cleanups and more.`}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-cream/85">
-              <span className="inline-flex items-center gap-2">
-                <Star className="h-4 w-4 fill-sage text-sage" /> 5.0 rated
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-sage" /> Licensed &amp; insured
-              </span>
               <span>Since 1994</span>
             </div>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -181,7 +176,9 @@ export default function CityPage({ params }: Params) {
           </div>
         </section>
 
-        {/* Intro */}
+        {copy ? (
+          <LocalBody copy={copy} />
+        ) : (
         <section className="bg-cream bg-leaf-texture py-16 sm:py-20">
           <div className="container-px max-w-3xl">
             <span className="eyebrow">
@@ -195,6 +192,9 @@ export default function CityPage({ params }: Params) {
           </div>
         </section>
 
+        )}
+      </main>
+      <aside aria-label={`Tavares Brothers services in ${city.name}`}>
         {/* Services in this city */}
         <section className="bg-white py-16 sm:py-20">
           <div className="container-px">
@@ -225,6 +225,7 @@ export default function CityPage({ params }: Params) {
         </section>
 
         {/* FAQ */}
+        {!copy && (
         <section className="bg-cream bg-leaf-texture py-16 sm:py-20">
           <div className="container-px max-w-3xl">
             <h2 className="text-center font-display text-2xl font-bold text-charcoal sm:text-3xl">
@@ -246,6 +247,8 @@ export default function CityPage({ params }: Params) {
             </div>
           </div>
         </section>
+
+        )}
 
         {/* Nearby cities */}
         <section className="bg-white py-16 sm:py-20">
@@ -282,7 +285,7 @@ export default function CityPage({ params }: Params) {
             </a>
           </div>
         </section>
-      </main>
+      </aside>
       <Footer />
     </>
   );

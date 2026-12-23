@@ -8,12 +8,12 @@ import {
   ArrowRight,
   ArrowLeft,
   MapPin,
-  ShieldCheck,
-  Star,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
+import LocalBody from '@/components/LocalBody';
+import { getCityServiceCopy } from '@/lib/local-content';
 import {
   STATE,
   STATE_ABBR,
@@ -42,7 +42,8 @@ export function generateMetadata({ params }: Params): Metadata {
   if (!city || !service) return { title: 'Not Found' };
 
   const title = `${service.shortName} in ${city.name}, ${STATE_ABBR} | Tavares Brothers Landscaping`;
-  const description = `Professional ${service.name.toLowerCase()} in ${city.name}, ${STATE}. ${service.description} Family-owned since 1994. Free estimates — call ${business.phone}.`;
+  const copy = getCityServiceCopy(city.slug, service.slug);
+  const description = copy?.meta ?? `Professional ${service.name.toLowerCase()} in ${city.name}, ${STATE}. ${service.description} Family-owned since 1994. Free estimates — call ${business.phone}.`;
   const url = `${BASE_URL}/${city.slug}/${service.slug}`;
   const image = pickImage(service, city.slug);
 
@@ -78,6 +79,7 @@ export default function CityServicePage({ params }: Params) {
   const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 6);
   const heroImage = pickImage(service, city.slug);
   const seed = `${city.slug}:${service.slug}`;
+  const copy = getCityServiceCopy(city.slug, service.slug);
 
   // Seeded copy variants so no two city/service pages read identically.
   const intro = pick(
@@ -91,18 +93,18 @@ export default function CityServicePage({ params }: Params) {
 
   const solution = pick(
     [
-      `Our ${city.name} crews specialize in ${service.category} built for ${region.landscape}. The result is work that holds up, looks sharp, and saves you the hassle — backed by a perfect 5.0 local rating.`,
+      `Our ${city.name} crews specialize in ${service.category} built for ${region.landscape}. The result is work that holds up, looks sharp, and saves you the hassle.`,
       `We bring the right equipment, materials and know-how to every ${city.name} property, so your ${service.shortName.toLowerCase()} is done right the first time. Ariadna answers every call and request without the run-around.`,
-      `From the first walkthrough to the final blow-off, ${city.name} homeowners get reliable, licensed and insured service — the same care we’d give our own property.`,
+      `From the first walkthrough to the final blow-off, ${city.name} homeowners get reliable, careful service — the same care we’d give our own property.`,
     ],
     seed + 's'
   );
 
-  const allFaqs = [
+  const allFaqs = copy ? copy.faqs : [
     ...service.faqs,
     {
       q: `Why choose Tavares Brothers for ${service.shortName.toLowerCase()} in ${city.name}?`,
-      a: `We’ve served ${city.name} and the ${city.region} region since 1994. We know how ${region.climate} affects local properties and tailor every ${service.category} job to ${city.name} — fully licensed, insured and trusted by your neighbors.`,
+      a: `We’ve served ${city.name} and the ${city.region} region since 1994. We know how ${region.climate} affects local properties and tailor every ${service.category} job to ${city.name}.`,
     },
   ];
 
@@ -206,15 +208,9 @@ export default function CityServicePage({ params }: Params) {
               {service.shortName} in {city.name}, {STATE_ABBR}
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-cream/90">
-              {service.description}
+              {copy ? copy.meta : service.description}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-cream/85">
-              <span className="inline-flex items-center gap-2">
-                <Star className="h-4 w-4 fill-sage text-sage" /> 5.0 rated
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-sage" /> Licensed &amp; insured
-              </span>
               <span className="inline-flex items-center gap-2">
                 Family-owned since 1994
               </span>
@@ -231,7 +227,9 @@ export default function CityServicePage({ params }: Params) {
           </div>
         </section>
 
-        {/* Intro + solution */}
+        {copy ? (
+          <LocalBody copy={copy} />
+        ) : (
         <section className="bg-cream bg-leaf-texture py-16 sm:py-20">
           <div className="container-px grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
             <div>
@@ -292,6 +290,9 @@ export default function CityServicePage({ params }: Params) {
           </div>
         </section>
 
+        )}
+      </main>
+      <aside aria-label={`More about ${service.shortName.toLowerCase()} from Tavares Brothers`}>
         {/* Benefits + offerings */}
         <section className="bg-white py-16 sm:py-20">
           <div className="container-px grid gap-12 lg:grid-cols-2 lg:gap-16">
@@ -352,6 +353,7 @@ export default function CityServicePage({ params }: Params) {
         </section>
 
         {/* FAQ */}
+        {!copy && (
         <section className="bg-cream bg-leaf-texture py-16 sm:py-20">
           <div className="container-px max-w-3xl">
             <h2 className="text-center font-display text-2xl font-bold text-charcoal sm:text-3xl">
@@ -373,6 +375,8 @@ export default function CityServicePage({ params }: Params) {
             </div>
           </div>
         </section>
+
+        )}
 
         {/* Nearby cities + other services */}
         <section className="bg-white py-16 sm:py-20">
@@ -439,7 +443,7 @@ export default function CityServicePage({ params }: Params) {
             </Link>
           </div>
         </section>
-      </main>
+      </aside>
       <Footer />
     </>
   );

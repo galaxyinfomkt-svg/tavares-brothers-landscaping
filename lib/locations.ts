@@ -322,7 +322,7 @@ export const SERVICES: SeoService[] = [
       'Crisp string-line edging along beds, walks and driveways',
       'Full blow-off of all hard surfaces after every service',
       'A single, reliable point of contact who answers the phone',
-      'Fully licensed and insured crews on every visit',
+      'The same careful crew standards on every visit',
     ],
     offerings: [
       'Weekly & bi-weekly mowing',
@@ -341,7 +341,7 @@ export const SERVICES: SeoService[] = [
     faqs: [
       { q: 'How often should my lawn be mowed?', a: 'Most lawns need weekly mowing in spring and early summer, easing to every 7–14 days in mid-summer heat. We mow by the grass, not the calendar.' },
       { q: 'Do you offer weekly and bi-weekly plans?', a: 'Yes — we build a weekly or bi-weekly schedule around your property and budget, and stay consistent all season.' },
-      { q: 'Are you licensed and insured?', a: 'Absolutely. Every Tavares Brothers crew is fully licensed and insured for your peace of mind.' },
+      { q: 'Who do I call if something needs attention?', a: 'Call the office at (978) 562-1048. The same family-run team that schedules your visits answers the phone.' },
     ],
   },
   {
@@ -366,7 +366,7 @@ export const SERVICES: SeoService[] = [
       'Detailed trimming around trees, fences and beds',
       'Hard surfaces blown off and left spotless',
       'Reliable weekly or bi-weekly visits',
-      'Friendly, insured local crews',
+      'Friendly local crews',
     ],
     offerings: [
       'Weekly & bi-weekly mowing',
@@ -467,7 +467,7 @@ export const SERVICES: SeoService[] = [
     processSteps: [
       { title: 'Free consultation', desc: 'We listen to your goals and assess the whole property first.' },
       { title: 'Detailed estimate', desc: 'You get a clear, written, no-obligation plan and price.' },
-      { title: 'Expert install', desc: 'Our licensed crew does the work with premium materials and care.' },
+      { title: 'Expert install', desc: 'Our crew does the work with premium materials and care.' },
       { title: 'Final walkthrough', desc: 'We review every detail together to make sure it exceeds expectations.' },
     ],
     faqs: [
@@ -498,7 +498,7 @@ export const SERVICES: SeoService[] = [
       'Programs built around your budget and schedule',
       'HOA and multi-property coverage',
       'Seasonal color and bed maintenance',
-      'Professional, insured, uniformed crews',
+      'Professional, uniformed crews',
     ],
     offerings: [
       'Scheduled grounds maintenance',
