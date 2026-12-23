@@ -18,7 +18,7 @@
   {
    "heading": "Snow, the coast and an older housing stock",
    "paragraphs": [
-    "Wakefield sits only about 9 miles from the ocean, which brings heavy, wet storms. The design ground snow load listed for the town is 50 pounds per square foot, higher than many inland suburbs, and that weight lands on woodpile covers too. A flimsy tarp roof sags, pools meltwater and soaks the top rows. Better options:"
+    "Wakefield sits only about 9 miles from the ocean. The design ground snow load listed for the town is 50 pounds per square foot, and that weight lands on woodpile covers too. A flimsy tarp roof sags, pools meltwater and soaks the top rows. Better options:"
    ],
    "bullets": [
     "A lean-to or woodshed roof with real pitch so snow slides off.",
@@ -48,6 +48,6 @@
    "a": "Usually not. A half cord is a top-up for someone already holding wood from last year. If the stove is your main heat, start with the full cord."
   }
  ],
- "sources": "US Census ACS 2020-2024 (B25040, B25034); NOAA 1991-2020 normals; ASCE ground snow load; MACRIS via MassGIS; EPA Burn Wise; Tavares Brothers.",
+ "sources": "US Census ACS 2020-2024 (B25040, B25034); NOAA 1991-2020 normals; Mass. building code ground snow load (780 CMR, 10th ed.); MACRIS via MassGIS; EPA Burn Wise; Tavares Brothers.",
  "updated": "2026-12-23"
 }
