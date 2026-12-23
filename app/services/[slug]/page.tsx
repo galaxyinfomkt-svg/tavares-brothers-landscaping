@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { cityServiceHref } from '@/lib/indexacao';
+import { cityServiceHref, isKeptCityService } from '@/lib/indexacao';
 import {
   CheckCircle2,
   Phone,
@@ -58,7 +58,12 @@ export default function ServicePage({ params }: Params) {
 
   const others = SERVICES.filter((s) => s.slug !== service.slug);
   // Show a generous spread of cities for internal linking.
-  const featuredCities = CITIES.slice(0, 36);
+  // Every town whose page for this service stays comes first (fase 1, 22/12).
+  const keptTowns = CITIES.filter((c) => isKeptCityService(c.slug, service.slug));
+  const featuredCities = [...keptTowns, ...CITIES.filter((c) => !keptTowns.includes(c))].slice(
+    0,
+    Math.max(36, keptTowns.length)
+  );
 
   const serviceLd = {
     '@context': 'https://schema.org',

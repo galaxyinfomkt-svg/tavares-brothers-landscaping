@@ -77,8 +77,13 @@ export default function CityServicePage({ params }: Params) {
   if (!isKeptCityService(city.slug, service.slug)) permanentRedirect(`/${city.slug}`);
 
   const region = regionOf(city);
-  const nearby = getNearbyCities(city, 6);
-  const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 6);
+  // Pages that stay come first, so each of them gets more links in (fase 1, 22/12).
+  const nearby = getNearbyCities(city, 40)
+    .sort((a, b) => Number(isKeptCityService(b.slug, service.slug)) - Number(isKeptCityService(a.slug, service.slug)))
+    .slice(0, 6);
+  const others = SERVICES.filter((s) => s.slug !== service.slug)
+    .sort((a, b) => Number(isKeptCityService(city.slug, b.slug)) - Number(isKeptCityService(city.slug, a.slug)))
+    .slice(0, 6);
   const heroImage = pickImage(service, city.slug);
   const seed = `${city.slug}:${service.slug}`;
 
