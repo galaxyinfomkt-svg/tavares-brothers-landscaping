@@ -48,6 +48,6 @@
    "a": "Wait until the lawn is firm underfoot. Shaded piles at the edge of the drive can linger for weeks, and the rest of the yard does not need to wait for them. The [cleanup service page](/services/spring-fall-cleanup) lists what is included, and neighbors in [Leominster](/leominster/spring-fall-cleanup) and [Westminster](/westminster/spring-fall-cleanup) are served the same way."
   }
  ],
- "sources": "Ground snow load from town data; NOAA RCC-ACIS 1991-2020 normals; US Census ACS 2020-2024 (B25034, B25024, B25003); MACRIS via MassGIS; MassDEP waste ban 310 CMR 19.017; Tavares Brothers.",
+ "sources": "Mass. building code 780 CMR, 10th ed. (ground snow load); NOAA RCC-ACIS 1991-2020 normals; US Census ACS 2020-2024 (B25034, B25024, B25003); MACRIS via MassGIS; MassDEP waste ban 310 CMR 19.017; Tavares Brothers.",
  "updated": "2026-12-23"
 }

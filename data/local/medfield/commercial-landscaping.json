@@ -48,6 +48,6 @@
    "a": "Routine mowing, bed care and mulching go on as normal. The questions come with bigger changes, such as taking out old plantings or altering walls, so ask the town first."
   }
  ],
- "sources": "US Census ACS 2020-2024 (B25003, B25024); NOAA RCC-ACIS 1991-2020 normals; MACRIS via MassGIS; Mass. building code ground snow load (780 CMR, 10th ed.); MassDEP waste ban 310 CMR 19.017; Tavares Brothers.",
+ "sources": "US Census ACS 2020-2024 (B25003, B25024); NOAA RCC-ACIS 1991-2020 normals; MACRIS via MassGIS; Mass. building code 780 CMR, 10th ed. (ground snow load); MassDEP waste ban 310 CMR 19.017; Tavares Brothers.",
  "updated": "2026-12-23"
 }

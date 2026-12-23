@@ -47,6 +47,6 @@
    "a": "The yard in Hudson is about 4 miles southeast of Bolton center. Call Ariadna at (978) 562-1048 for a free written estimate, see the [Bolton page](/bolton), or look at nearby [Stow](/stow/residential-landscaping) and [Berlin](/berlin/residential-landscaping)."
   }
  ],
- "sources": "US Census ACS 2020-2024 (B25035, B25034, B25024); NOAA RCC-ACIS 1991-2020 normals; design ground snow load; MACRIS via MassGIS; Tavares Brothers.",
+ "sources": "US Census ACS 2020-2024 (B25035, B25034, B25024); NOAA RCC-ACIS 1991-2020 normals; Mass. building code 780 CMR, 10th ed. (ground snow load); MACRIS via MassGIS; Tavares Brothers.",
  "updated": "2026-12-23"
 }

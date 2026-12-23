@@ -50,6 +50,6 @@
    "a": "Cover the top only. Wrapping the sides traps moisture and slows drying, even through cold months."
   }
  ],
- "sources": "US Census ACS 2020-2024 (B25040); NOAA 1991-2020 normals via RCC-ACIS; USDA APHIS ALB regulated area; Mass. building code ground snow load (780 CMR, 10th ed.); Mass. Division of Standards",
+ "sources": "US Census ACS 2020-2024 (B25040); NOAA 1991-2020 normals via RCC-ACIS; USDA APHIS ALB regulated area; Mass. building code 780 CMR, 10th ed. (ground snow load); Mass. Division of Standards.",
  "updated": "2026-12-23"
 }

@@ -47,6 +47,6 @@
    "a": "Yes, including [Concord](/concord/spring-fall-cleanup) and [Chelmsford](/chelmsford/spring-fall-cleanup). See the [spring and fall cleanup service](/services/spring-fall-cleanup) for what is included, and our [Carlisle page](/carlisle) for other work in town."
   }
  ],
- "sources": "US Census ACS 2020-2024 (B25024, B25003, B25035); NOAA RCC-ACIS 1991-2020 normals; Mass. building code ground snow load (780 CMR, 10th ed.); MACRIS via MassGIS; MassDEP waste ban 310 CMR 19.017; Tavares Brothers.",
+ "sources": "US Census ACS 2020-2024 (B25024, B25003, B25035); NOAA RCC-ACIS 1991-2020 normals; Mass. building code 780 CMR, 10th ed. (ground snow load); MACRIS via MassGIS; MassDEP waste ban 310 CMR 19.017; Tavares Brothers.",
  "updated": "2026-12-23"
 }

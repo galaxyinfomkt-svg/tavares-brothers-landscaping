@@ -48,6 +48,6 @@
    "a": "Usually not. A half cord is a top-up for someone already holding wood from last year. If the stove is your main heat, start with the full cord."
   }
  ],
- "sources": "US Census ACS 2020-2024 (B25040, B25034); NOAA 1991-2020 normals; Mass. building code ground snow load (780 CMR, 10th ed.); MACRIS via MassGIS; EPA Burn Wise; Tavares Brothers.",
+ "sources": "US Census ACS 2020-2024 (B25040, B25034); NOAA 1991-2020 normals; Mass. building code 780 CMR, 10th ed. (ground snow load); MACRIS via MassGIS; EPA Burn Wise; Tavares Brothers.",
  "updated": "2026-12-23"
 }

@@ -41,6 +41,6 @@
    "a": "Oak. It burns slowly and holds coals until morning. Use birch and ash to start a cold stove. Friends in [Clinton](/clinton/firewood-delivery) or [Lancaster](/lancaster/firewood-delivery) can order the same way, and the [firewood service page](/services/firewood-delivery) explains what comes in each load."
   }
  ],
- "sources": "US Census ACS 2020-2024 (B25040); NOAA RCC-ACIS 1991-2020 normals; Mass. building code ground snow load (780 CMR, 10th ed.); USDA APHIS ALB regulated area; Mass. DCR Don't Move Firewood; Mass. Division of Standards.",
+ "sources": "US Census ACS 2020-2024 (B25040); NOAA RCC-ACIS 1991-2020 normals; Mass. building code 780 CMR, 10th ed. (ground snow load); USDA APHIS ALB regulated area; Mass. DCR Don't Move Firewood; Mass. Division of Standards.",
  "updated": "2026-12-23"
 }

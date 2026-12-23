@@ -1,0 +1,46 @@
+{
+ "meta": "Andover lawn maintenance for village-era lots and newer subdivisions alike: weekly or bi-weekly mowing, string-line edging, trimming and blow-off.",
+ "answer": "Lawn maintenance in Andover covers two very different kinds of yard: older village lots around the historic districts and the larger subdivision lawns that make up most of the town. Tavares Brothers runs weekly or bi-weekly visits with mowing, string-line edging, trimming, blowing off walks and drives, and seasonal changes to the cutting height.",
+ "sections": [
+  {
+   "heading": "Two Andovers, two kinds of lawn",
+   "paragraphs": [
+    "Andover is in Essex County, about 29 miles northeast of our yard in Hudson. Its housing splits clearly. Around 23 percent of homes were built before 1940, many of them Colonial Revival, Greek Revival and Federal houses recorded in districts such as Ballardvale, Shawsheen Village, Academy Hill and Central Street. The typical home, though, dates to about 1973, and 68 percent of homes are single-family.",
+    "The older lots tend to be compact, with stone walls, mature trees and walks set close to the house. The newer ones are wider and more open, often with slopes, irrigation heads and long runs of curb along the street. The routine is the same on paper, but where the time goes on each visit is not."
+   ]
+  },
+  {
+   "heading": "Side by side",
+   "bullets": [
+    "Village lot: more hand trimming along walls, fences and tree bases, and a higher cut under shade.",
+    "Village lot: edging along brick or stone walks that needs a careful string line, not a deep cut.",
+    "Subdivision lot: longer mowing passes and more curb, driveway and walkway edge per visit.",
+    "Subdivision lot: sprinkler heads to mark and avoid, and banks that need a slower pass.",
+    "Both: walks, steps and drives blown clear before the crew leaves."
+   ]
+  },
+  {
+   "heading": "Setting the schedule for an Andover season",
+   "paragraphs": [
+    "NOAA normals give Andover about 127 frost nights a year and around 48 inches of precipitation. Grass grows hardest in the cool, wet weeks of May and June, which is when a bi-weekly lawn can get away from you. Many owners start weekly and move to every other week once midsummer slows growth, then go back to weekly when fall rain brings it on again.",
+    "Cool-season lawns here are kept around 3 to 3.5 inches. Raising the cut in summer heat shades the soil and holds moisture, and lowering it gradually in fall keeps the turf from going into winter long and matted."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Our lawn has a stone wall along two sides. Will the trimmer damage it?",
+   "a": "It should not. Along walls the crew trims at a shallow angle and finishes by hand where a line would chip mortar or scar lichen-covered stone."
+  },
+  {
+   "q": "We have irrigation. Do we need to tell you anything?",
+   "a": "Mark any heads that sit flush or low and tell us the watering days, so the lawn is not cut wet right after a cycle."
+  },
+  {
+   "q": "Where can I compare visit options?",
+   "a": "The [lawn maintenance service](/services/lawn-maintenance) page explains weekly and bi-weekly plans, and the [Andover page](/andover) covers our other work here. Nearby, see [Tewksbury](/tewksbury/lawn-maintenance) and [North Reading](/north-reading/lawn-maintenance)."
+  }
+ ],
+ "sources": "US Census ACS 2020-2024 (B25034, B25035, B25024); MACRIS via MassGIS; NOAA RCC-ACIS 1991-2020 normals; UMass Extension; Tavares Brothers.",
+ "updated": "2026-12-23"
+}
