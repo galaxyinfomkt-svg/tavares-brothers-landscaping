@@ -1,0 +1,47 @@
+{
+ "meta": "Firewood for Tyngsborough, MA homes that heat with a stove or back up an oil system: split, seasoned hardwood by the cord, September and October only.",
+ "answer": "The Census counts 84 Tyngsborough homes heated mainly with wood and 650 with oil, so firewood here often does real heating work, not just evening fires. Tavares Brothers sells split, seasoned oak, maple, ash and birch in full and half cords, dropped where you want it or stacked on request, in September and October only.",
+ "sections": [
+  {
+   "heading": "A stove that carries the house",
+   "paragraphs": [
+    "Of 4,232 occupied homes in Tyngsborough, about 2 percent burn wood as the main heat source. For those households, firewood is a winter supply, and running short in February is a real problem. In January a stove like that may run from breakfast until bedtime, and every load it burns comes off the stack outside.",
+    "A main-heat household should plan its whole season's wood in the fall order, since the wood is sold in September and October and not afterward. Count how many cords last winter actually took, then add a margin for a colder year."
+   ]
+  },
+  {
+   "heading": "Backing up oil with wood",
+   "paragraphs": [
+    "About 15 percent of the town's homes heat with oil. Some of them keep an insert or freestanding stove to take the edge off the coldest weeks or to carry a room the furnace struggles with. For that kind of use, a half cord of 64 cubic feet or a full cord is usually enough, and it gives a fallback if a delivery of oil runs late in a cold snap."
+   ],
+   "bullets": [
+    "Oak burns slowly and holds heat overnight in a closed stove.",
+    "Maple and ash give steady heat and light without much trouble.",
+    "Birch catches quickly, which is handy for getting a cold stove going."
+  ]
+  },
+  {
+   "heading": "Keeping a winter's supply dry",
+   "paragraphs": [
+    "Stove wood needs to stay dry from October to March. Before the first fire, split a few pieces and test the fresh face with a moisture meter. At about 20 percent or below, it is ready to burn; wetter wood smokes, leaves creosote in the flue and gives less heat.",
+    "Tyngsborough averages about 48 inches of precipitation a year by NOAA's normals. Stack on pallets or rails, cover only the top, leave the sides open to the wind, and keep the main pile away from the house walls. Bring a few days' worth closer to the door in a covered rack so you are not digging out the woodpile in a snowstorm."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How many cords does a Tyngsborough home heated mainly by a wood stove need?",
+   "a": "It depends on the stove, the size and insulation of the house and how warm you keep it. Your own record from last winter is the most reliable guide. Order that amount plus a margin in the fall, since there is no second chance after October."
+  },
+  {
+   "q": "We heat with oil but want a stove as backup. Half or full cord?",
+   "a": "If the stove only runs in cold snaps, a half cord is a reasonable start. If you plan to burn most evenings from December to March, a full cord is safer."
+  },
+  {
+   "q": "Is the wood local?",
+   "a": "Yes. It is local hardwood, which matters because moving firewood long distances spreads pests like the emerald ash borer. The [firewood delivery service](/services/firewood-delivery) has the details, the [Tyngsborough page](/tyngsborough) lists our other work in town, and neighbors in [Westford](/westford/firewood-delivery) order in the same window. Our yard is in Hudson, about 20 miles south."
+  }
+ ],
+ "sources": "US Census Bureau ACS 2020-2024 5-year (B25040); NOAA RCC-ACIS PRISM 1991-2020 normals (precipitation); EPA Burn Wise; USDA APHIS / Mass. DCR Don't Move Firewood; Mass. Division of Standards (cord)",
+ "updated": "2026-12-23"
+}
