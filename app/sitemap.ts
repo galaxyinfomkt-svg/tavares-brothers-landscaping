@@ -1,4 +1,3 @@
-import { isKeptCityService } from '@/lib/indexacao';
 import type { MetadataRoute } from 'next';
 import { posts } from '@/lib/content';
 import { CITIES, SERVICES } from '@/lib/locations';
@@ -37,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const cityServicePages: MetadataRoute.Sitemap = CITIES.flatMap((c) =>
-    SERVICES.filter((s) => isKeptCityService(c.slug, s.slug)).map((s) => ({
+    SERVICES.map((s) => ({
       url: `${BASE_URL}/${c.slug}/${s.slug}`,
       lastModified: now,
       changeFrequency: 'monthly' as const,

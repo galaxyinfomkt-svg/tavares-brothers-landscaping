@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound, permanentRedirect } from 'next/navigation';
-import { cityServiceHref, isKeptCityService } from '@/lib/indexacao';
+import { notFound } from 'next/navigation';
 import {
   CheckCircle2,
   Phone,
@@ -34,7 +33,7 @@ const BASE_URL = 'https://www.tavareslandscape.com';
 type Params = { params: { city: string; service: string } };
 
 export function generateStaticParams() {
-  return generateAllParams().filter((p) => isKeptCityService(p.city, p.service));
+  return generateAllParams();
 }
 
 export function generateMetadata({ params }: Params): Metadata {
@@ -73,17 +72,10 @@ export default function CityServicePage({ params }: Params) {
   const city = getCityBySlug(params.city);
   const service = getServiceBySlug(params.service);
   if (!city || !service) notFound();
-  // Joined pages (fase 1, 22/12): permanent redirect to the town page.
-  if (!isKeptCityService(city.slug, service.slug)) permanentRedirect(`/${city.slug}`);
 
   const region = regionOf(city);
-  // Pages that stay come first, so each of them gets more links in (fase 1, 22/12).
-  const nearby = getNearbyCities(city, 40)
-    .sort((a, b) => Number(isKeptCityService(b.slug, service.slug)) - Number(isKeptCityService(a.slug, service.slug)))
-    .slice(0, 6);
-  const others = SERVICES.filter((s) => s.slug !== service.slug)
-    .sort((a, b) => Number(isKeptCityService(city.slug, b.slug)) - Number(isKeptCityService(city.slug, a.slug)))
-    .slice(0, 6);
+  const nearby = getNearbyCities(city, 6);
+  const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 6);
   const heroImage = pickImage(service, city.slug);
   const seed = `${city.slug}:${service.slug}`;
 
@@ -396,7 +388,7 @@ export default function CityServicePage({ params }: Params) {
               {nearby.map((n) => (
                 <Link
                   key={n.slug}
-                  href={cityServiceHref(n.slug, service.slug, `/${n.slug}`)}
+                  href={`/${n.slug}/${service.slug}`}
                   className="rounded-full bg-cream px-4 py-2 text-sm font-medium text-charcoal ring-1 ring-charcoal/10 transition hover:bg-leaf hover:text-white"
                 >
                   {service.shortName} in {n.name}
@@ -411,7 +403,7 @@ export default function CityServicePage({ params }: Params) {
               {others.map((o) => (
                 <Link
                   key={o.slug}
-                  href={cityServiceHref(city.slug, o.slug, `/services/${o.slug}`)}
+                  href={`/${city.slug}/${o.slug}`}
                   className="group flex items-center justify-between rounded-2xl border border-charcoal/10 bg-cream p-5 transition hover:border-leaf hover:bg-leaf/5"
                 >
                   <span className="font-semibold text-charcoal">
