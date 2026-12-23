@@ -1,0 +1,51 @@
+{
+ "meta": "Mowing for Somerville's small yards: 55% of homes are in two- to four-family houses. One-time or recurring cuts at 3 to 3.5 inches, clippings mulched or bagged.",
+ "answer": "Tavares Brothers mows lawns in Somerville as a one-time cut or on a weekly or bi-weekly schedule, keeping most lawns around 3 to 3.5 inches and mulching clippings back in unless you ask for bagging. Somerville yards are small and usually shared: only 10 percent of homes are single-family, and 55 percent are in buildings with two to four units.",
+ "sections": [
+  {
+   "heading": "Small lawns, many owners",
+   "paragraphs": [
+    "With 37,756 homes and just 34 percent of them owner-occupied, a single Somerville lawn often answers to a landlord, several tenants or a condo association. The grass is often a front patch between porch and sidewalk, a side strip along the driveway and a back yard split by fences. None of it takes long to cut. All of it gets noticed when it is overgrown.",
+    "That makes the arrangement more important than the mowing. Before booking, decide who is paying, who will open the gate, and whether the back yard belongs to one unit or to all of them. Otherwise the back yard can get skipped simply because nobody mentioned the latch."
+   ]
+  },
+  {
+   "heading": "One-time cut or a schedule",
+   "bullets": [
+    "One-time: before a showing or a closing, when a unit turns over, after a vacation, or when grass has gotten away from the owner.",
+    "Weekly: for spring growth and for owners who want the yard to look the same every time they pull up.",
+    "Bi-weekly: for summer, when cool-season grass slows down, and for yards that are mostly shade.",
+    "Bagging on request: worth it when the grass is very long, or when a small yard has kids or a dog and you want the clippings gone."
+   ]
+  },
+  {
+   "heading": "A longer season near the coast",
+   "paragraphs": [
+    "Somerville sits about 8 miles from the coast and averages around 99 frost nights a year, by NOAA's 1991-2020 normals. That is noticeably fewer than inland towns, and in many years it means mowing starts a little earlier and runs a little later. Plan for a season that stretches into the fall.",
+    "Most cool-season grass does well at 3 to 3.5 inches. Cutting a small lawn shorter to stretch the time between visits backfires: the soil dries out, weeds take the bare spots and the yard looks worse within a few weeks. Leaving clippings on the lawn returns nutrients and moisture, which matters on thin urban soil."
+   ]
+  },
+  {
+   "heading": "Old houses at the edge of the grass",
+   "paragraphs": [
+    "Some 59 percent of Somerville homes predate 1940. The state inventory lists 1,152 properties, many of them Queen Anne, Second Empire and Italianate houses. Around those, mowing means working carefully near low porch lattice, old iron fences and stone or brick edging, and trimming where a mower will not fit. Mention fragile features when you book."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Can tenants schedule mowing, or does it have to be the owner?",
+   "a": "Whoever is paying should set it up. If a tenant books it, the owner should agree first, especially on a multi-unit lot."
+  },
+  {
+   "q": "Our yard is only a few hundred square feet. Is it worth a visit?",
+   "a": "Yes. Small yards are most of what Somerville has, and a regular cut keeps them from becoming a weekend chore."
+  },
+  {
+   "q": "More information?",
+   "a": "The [lawn mowing service page](/services/lawn-mowing) has the details, the [Somerville page](/somerville) covers our local work, and nearby [Medford](/medford/lawn-mowing) and [Arlington](/arlington/lawn-mowing) are on the same kind of schedule."
+  }
+ ],
+ "sources": "US Census ACS 2020-2024 (B25024, B25003, B25034); NOAA RCC-ACIS 1991-2020 normals; MACRIS via MassGIS; UMass Extension; Tavares Brothers.",
+ "updated": "2026-12-23"
+}

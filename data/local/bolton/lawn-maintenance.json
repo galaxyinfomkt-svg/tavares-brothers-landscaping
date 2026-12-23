@@ -1,0 +1,48 @@
+{
+ "meta": "Lawn care for Bolton, MA, where 92% of homes are single-family. Weekly or bi-weekly mowing, edging and trimming from a Hudson yard 4 miles away.",
+ "answer": "Tavares Brothers runs weekly or bi-weekly lawn maintenance in Bolton: mowing, string-line edging, trimming around obstacles, blowing off walks and drives, and adjusting cut height as the season changes. Bolton is almost entirely single-family homes on generous lots, and the company's Hudson yard is about 4 miles southeast of the town center. Ariadna sets up free written estimates at (978) 562-1048.",
+ "sections": [
+  {
+   "heading": "Big lawns change the math",
+   "paragraphs": [
+    "Of Bolton's 2,084 homes, 92 percent are single-family and 1,909 are detached houses, with 95 percent occupied by their owners. That is about as close to a pure single-family town as the area gets. Lawns are larger, edges run longer, and there is usually more to trim around: stone walls, fence lines, mailbox posts, field edges and the base of every tree in the yard.",
+    "On a property like that, the choice between weekly and bi-weekly service is less about appearance than about the grass. Long gaps on a big lawn mean heavy clippings left in rows, more stress on the turf in a hot spell, and a cut that never quite looks even."
+   ]
+  },
+  {
+   "heading": "Weekly or every other week",
+   "paragraphs": [
+    "A simple way to decide, based on how the lawn grows rather than on habit:"
+   ],
+   "bullets": [
+    "Weekly makes sense from the first strong flush in spring through early summer, when cool-season grass grows fastest.",
+    "Bi-weekly can work in the slower stretch of midsummer on a lawn that is not irrigated, as long as the height stays near 3 to 3.5 inches.",
+    "Go back to weekly when fall rain restarts growth, then taper as the nights turn cold.",
+    "Ask for the edging and trimming to happen on every visit, not every other one, because overgrown edges are what make a big lawn look neglected."
+   ]
+  },
+  {
+   "heading": "Bolton's climate and the cut",
+   "paragraphs": [
+    "Bolton center sits around 378 feet up, and NOAA normals give it about 132 frost nights and roughly 31 days a year that stay below freezing. Spring growth starts a little later here than in the towns toward Boston, and the last mowing in fall often comes sooner. Seasonal height changes are part of the service: a slightly taller cut in the heat to shade the soil, then a gradual step down late in the year so long grass does not mat under snow.",
+    "The town also has a deep stock of old houses. The state inventory lists 584 Bolton properties, led by Federal and Greek Revival buildings, with the Bolton Center and East End historic districts on the National Register. Yards around houses that old are often edged by stone walls, and a careful trimmer along the wall line keeps grass from creeping into the stones."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Part of our lot is rough field grass. Is that included in maintenance?",
+   "a": "Tell Ariadna which areas you want kept as lawn and which can stay rough. The estimate is written around the mowed area you choose, so the field edge is cut where you want the line, not wherever the last owner left it."
+  },
+  {
+   "q": "Do you bag clippings on a big lawn?",
+   "a": "Clippings are mulched back into the turf by default, which returns nutrients to the soil. If a visit falls after a long wet stretch and the grass is heavy, bagging can be requested for that cut."
+  },
+  {
+   "q": "Our property runs up to the Stow line. Does that change anything?",
+   "a": "Lawn maintenance also runs in [Stow](/stow/lawn-maintenance) and [Harvard](/harvard/lawn-maintenance), so properties along either line are routine. Full details are on the [lawn maintenance service page](/services/lawn-maintenance) and the [Bolton page](/bolton)."
+  }
+ ],
+ "sources": "US Census ACS 2020-2024 (B25024, B25003); NOAA RCC-ACIS 1991-2020 normals; MACRIS via MassGIS; UMass Extension; Tavares Brothers.",
+ "updated": "2026-12-23"
+}
