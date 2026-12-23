@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { cityServiceHref } from '@/lib/indexacao';
 import { Phone, ArrowRight, MapPin, ShieldCheck, Star } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -205,7 +206,7 @@ export default function CityPage({ params }: Params) {
               {SERVICES.map((s) => (
                 <Link
                   key={s.slug}
-                  href={`/${city.slug}/${s.slug}`}
+                  href={cityServiceHref(city.slug, s.slug, `/services/${s.slug}`)}
                   className="group flex h-full flex-col rounded-2xl border border-charcoal/10 bg-cream p-6 transition hover:-translate-y-1 hover:border-leaf hover:shadow-lg"
                 >
                   <h3 className="font-display text-lg font-semibold text-charcoal">
