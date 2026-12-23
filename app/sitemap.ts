@@ -1,11 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { posts } from '@/lib/content';
 import { CITIES, SERVICES } from '@/lib/locations';
+import { getCityCopy, getCityServiceCopy, getServiceCopy } from '@/lib/local-content';
+
+// Last real change of the shared templates (not the build date).
+const TEMPLATE_DATE = new Date('2026-12-22');
+const when = (updated?: string) => (updated ? new Date(updated) : TEMPLATE_DATE);
 
 const BASE_URL = 'https://www.tavareslandscape.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = TEMPLATE_DATE;
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
@@ -23,14 +28,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages: MetadataRoute.Sitemap = SERVICES.map((s) => ({
     url: `${BASE_URL}/services/${s.slug}`,
-    lastModified: now,
+    lastModified: when(getServiceCopy(s.slug)?.updated),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
 
   const cityPages: MetadataRoute.Sitemap = CITIES.map((c) => ({
     url: `${BASE_URL}/${c.slug}`,
-    lastModified: now,
+    lastModified: when(getCityCopy(c.slug)?.updated),
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
@@ -38,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityServicePages: MetadataRoute.Sitemap = CITIES.flatMap((c) =>
     SERVICES.map((s) => ({
       url: `${BASE_URL}/${c.slug}/${s.slug}`,
-      lastModified: now,
+      lastModified: when(getCityServiceCopy(c.slug, s.slug)?.updated),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))

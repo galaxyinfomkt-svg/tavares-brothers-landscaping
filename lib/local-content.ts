@@ -9,7 +9,7 @@ import path from 'path';
  * A page without a JSON keeps the original template.
  * Links inside paragraphs use [text](/path).
  */
-export type LocalSection = { heading: string; paragraphs: string[]; bullets?: string[] };
+export type LocalSection = { heading: string; paragraphs?: string[]; bullets?: string[] };
 export type LocalPage = {
   meta: string;
   answer: string;

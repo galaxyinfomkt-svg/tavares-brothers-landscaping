@@ -40,7 +40,7 @@ export default function LocalBody({ copy }: { copy: LocalPage }) {
         {copy.sections.map((s) => (
           <div key={s.heading} className="mt-10">
             <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">{s.heading}</h2>
-            {s.paragraphs.map((p, i) => (
+            {(s.paragraphs ?? []).map((p, i) => (
               <p key={i} className="mt-4 leading-relaxed text-charcoal/75">
                 <Rich text={p} />
               </p>
