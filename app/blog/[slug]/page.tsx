@@ -174,6 +174,8 @@ export default function BlogPostPage({ params }: Params) {
           </div>
         </section>
 
+      </main>
+      <aside aria-label="More from the Tavares Brothers blog">
         {/* More articles */}
         <section className="bg-charcoal py-16 text-cream sm:py-20">
           <div className="container-px">
@@ -213,7 +215,7 @@ export default function BlogPostPage({ params }: Params) {
             </div>
           </div>
         </section>
-      </main>
+      </aside>
       <Footer />
     </>
   );

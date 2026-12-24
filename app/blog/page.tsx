@@ -48,6 +48,17 @@ export default function BlogIndex() {
               has cared for lawns and gardens across Hudson, Sudbury &amp;
               Marlborough since 1994.
             </p>
+            <p className="mt-4 text-cream/75">
+              Each article here is organized around a calendar decision a
+              homeowner in central and eastern Massachusetts actually faces:
+              when tender annuals can safely go into the ground after the
+              mid-May frost window, why a cool-season lawn holds up better cut
+              at three to three and a half inches, how thick a mulch layer
+              should sit and why it stays off the bark, and what to do with
+              fall leaves now that yard waste is banned from household trash.
+              Read them in season order, or jump to the one that matches the
+              work in front of you.
+            </p>
           </div>
         </section>
 
