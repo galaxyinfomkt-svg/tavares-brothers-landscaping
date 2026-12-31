@@ -5,7 +5,7 @@ import { Phone, ArrowRight } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
-import { STATE, SERVICES, CITIES } from '@/lib/locations';
+import { STATE, SERVICES, ALL_SERVICES, CITIES } from '@/lib/locations';
 
 const BASE_URL = 'https://www.tavareslandscape.com';
 
@@ -30,7 +30,7 @@ export default function ServicesIndex() {
 
         <section className="bg-cream bg-leaf-texture py-16 sm:py-20">
           <div className="container-px grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
+            {ALL_SERVICES.map((s) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}

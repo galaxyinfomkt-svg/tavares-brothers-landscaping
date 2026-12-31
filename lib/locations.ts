@@ -654,6 +654,57 @@ export const SERVICES: SeoService[] = [
   },
 ];
 
+/**
+ * Services kept out of SERVICES on purpose: that list builds a /[city]/[service]
+ * page in every city. These get a city page only where a text was written for
+ * the city (see hasCityServicePage in lib/local-content.ts).
+ */
+export const MAIN_ONLY_SERVICES: (SeoService & {
+  /** City the page title and H1 name. */
+  baseCity: string;
+  /** Towns listed first on the page (they link to the town page). */
+  firstTowns: string[];
+})[] = [
+  {
+    name: 'Lawn Aeration & Overseeding',
+    shortName: 'Lawn Aeration & Overseeding',
+    slug: 'lawn-aeration-overseeding',
+    category: 'lawn aeration and overseeding',
+    baseCity: 'Hudson',
+    firstTowns: ['hudson', 'wrentham', 'bolton', 'hopkinton', 'harvard', 'sherborn', 'upton'],
+    description:
+      'Compacted soil opened up and thin turf seeded, so the lawn comes back thicker.',
+    images: [G.stripedLawn, G.frontYard],
+    idealFor: 'lawns that are thin, patchy or hard underfoot',
+    painPoints: [],
+    benefits: [
+      'Compacted soil opened so water and roots can get in',
+      'Seed that lands in soil, not on top of thatch',
+      'Seed matched to sun, shade and foot traffic',
+      'Timing built around the Massachusetts fall window',
+      'Fully licensed and insured crews',
+    ],
+    offerings: [
+      'Lawn aeration',
+      'Full-lawn overseeding',
+      'Bare-spot seeding',
+      'Fall fertilizing',
+      'Dethatching add-on',
+      'Watering directions',
+    ],
+    processSteps: [
+      { title: 'Walk the lawn', desc: 'We check compaction, shade, drainage and thatch, then write the estimate.' },
+      { title: 'Aerate', desc: 'The lawn is cut short and the soil is opened, with more passes where it is hardest.' },
+      { title: 'Seed', desc: 'Seed goes down right after, while the holes are open.' },
+      { title: 'Water and wait', desc: 'You get watering directions and we clean the walks and driveway.' },
+    ],
+    faqs: [],
+  },
+];
+
+/** Every service with a page under /services. */
+export const ALL_SERVICES: SeoService[] = [...SERVICES, ...MAIN_ONLY_SERVICES];
+
 export function getServiceBySlug(slug: string): SeoService | undefined {
   return SERVICES.find((s) => s.slug === slug);
 }

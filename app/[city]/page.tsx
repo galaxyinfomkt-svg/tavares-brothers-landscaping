@@ -8,12 +8,13 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
 import LocalBody from '@/components/LocalBody';
-import { getCityCopy } from '@/lib/local-content';
+import { cityServiceHref, getCityCopy, hasCityServicePage } from '@/lib/local-content';
 import {
   STATE,
   STATE_ABBR,
   CITIES,
   SERVICES,
+  MAIN_ONLY_SERVICES,
   getCityBySlug,
   getNearbyCities,
   regionOf,
@@ -186,6 +187,24 @@ export default function CityPage({ params }: Params) {
                 >
                   <h3 className="font-display text-lg font-semibold text-charcoal">
                     {s.shortName} in {city.name}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm text-charcoal/65">
+                    {s.description}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-leaf">
+                    Learn more
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+              {MAIN_ONLY_SERVICES.map((s) => (
+                <Link
+                  key={s.slug}
+                  href={cityServiceHref(city.slug, s.slug)}
+                  className="group flex h-full flex-col rounded-2xl border border-charcoal/10 bg-cream p-6 transition hover:-translate-y-1 hover:border-leaf hover:shadow-lg"
+                >
+                  <h3 className="font-display text-lg font-semibold text-charcoal">
+                    {hasCityServicePage(city.slug, s.slug) ? `${s.name} in ${city.name}` : s.name}
                   </h3>
                   <p className="mt-2 flex-1 text-sm text-charcoal/65">
                     {s.description}

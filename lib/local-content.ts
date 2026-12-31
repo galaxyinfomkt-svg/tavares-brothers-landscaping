@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { MAIN_ONLY_SERVICES, SERVICES } from './locations';
 
 /**
  * Page-specific copy stored as data (one JSON per page), read at build time.
@@ -32,5 +33,17 @@ function read(rel: string): LocalPage | null {
 }
 
 export const getCityServiceCopy = (city: string, service: string) => read(`${city}/${service}.json`);
+
+/**
+ * A service listed in MAIN_ONLY_SERVICES (lib/locations.ts) gets a city page only
+ * where data/local/<city>/<service>.json was written. No file: the URL is a 404,
+ * stays out of the sitemap, and links go to /services/<service>.
+ */
+export const hasCityServicePage = (city: string, service: string) =>
+  SERVICES.some((s) => s.slug === service) ||
+  (MAIN_ONLY_SERVICES.some((s) => s.slug === service) && getCityServiceCopy(city, service) !== null);
+export const cityServiceHref = (city: string, service: string) =>
+  hasCityServicePage(city, service) ? `/${city}/${service}` : `/services/${service}`;
+
 export const getCityCopy = (city: string) => read(`${city}/_city.json`);
 export const getServiceCopy = (service: string) => read(`_services/${service}.json`);

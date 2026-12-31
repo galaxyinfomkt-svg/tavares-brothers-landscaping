@@ -15,14 +15,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
 import LocalBody from '@/components/LocalBody';
-import { getCityServiceCopy } from '@/lib/local-content';
+import { cityServiceHref, getCityServiceCopy, hasCityServicePage } from '@/lib/local-content';
 import {
   STATE,
   STATE_ABBR,
   CITIES,
   SERVICES,
+  MAIN_ONLY_SERVICES,
+  ALL_SERVICES,
   getCityBySlug,
-  getServiceBySlug,
   getNearbyCities,
   regionOf,
   generateAllParams,
@@ -34,16 +35,30 @@ const BASE_URL = 'https://www.tavareslandscape.com';
 
 type Params = { params: { city: string; service: string } };
 
+/** The service, or undefined when this city has no page for it. */
+const getService = (city: string, slug: string) =>
+  hasCityServicePage(city, slug) ? ALL_SERVICES.find((s) => s.slug === slug) : undefined;
+/** Services that exist only in the cities with a written text. */
+const isAuthored = (slug: string) => MAIN_ONLY_SERVICES.some((s) => s.slug === slug);
+
 export function generateStaticParams() {
-  return generateAllParams();
+  return [
+    ...generateAllParams(),
+    ...CITIES.flatMap((c) =>
+      MAIN_ONLY_SERVICES.filter((s) => hasCityServicePage(c.slug, s.slug)).map((s) => ({
+        city: c.slug,
+        service: s.slug,
+      }))
+    ),
+  ];
 }
 
 export function generateMetadata({ params }: Params): Metadata {
   const city = getCityBySlug(params.city);
-  const service = getServiceBySlug(params.service);
+  const service = getService(params.city, params.service);
   if (!city || !service) return { title: 'Not Found' };
 
-  const title = `${service.shortName} in ${city.name}, ${STATE_ABBR} | Tavares Brothers Landscaping`;
+  const title = `${service.shortName} in ${city.name}, ${STATE_ABBR} | Tavares Brothers${isAuthored(service.slug) ? '' : ' Landscaping'}`;
   const copy = getCityServiceCopy(city.slug, service.slug);
   const description = copy?.meta ?? `Professional ${service.name.toLowerCase()} in ${city.name}, ${STATE}. ${service.description} Family-owned since 1994. Free estimates — call ${business.phone}.`;
   const url = `${BASE_URL}/${city.slug}/${service.slug}`;
@@ -73,11 +88,13 @@ export function generateMetadata({ params }: Params): Metadata {
 
 export default function CityServicePage({ params }: Params) {
   const city = getCityBySlug(params.city);
-  const service = getServiceBySlug(params.service);
+  const service = getService(params.city, params.service);
   if (!city || !service) notFound();
 
   const region = regionOf(city);
-  const nearby = getNearbyCities(city, 6);
+  const nearby = getNearbyCities(city, isAuthored(service.slug) ? CITIES.length : 6)
+    .filter((n) => hasCityServicePage(n.slug, service.slug))
+    .slice(0, 6);
   const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 6);
   const heroImage = pickImage(service, city.slug);
   const seed = `${city.slug}:${service.slug}`;
@@ -180,7 +197,7 @@ export default function CityServicePage({ params }: Params) {
         {/* Hero */}
         <HeroTop
           image={heroImage}
-          alt={`${service.shortName} in ${city.name}, ${STATE_ABBR} by Tavares Brothers Landscaping`}
+          alt={isAuthored(service.slug) ? 'Lawn cared for by Tavares Brothers Landscaping' : `${service.shortName} in ${city.name}, ${STATE_ABBR} by Tavares Brothers Landscaping`}
           crumbs={
             <nav className="flex items-center gap-2 text-sm text-cream/75">
               <Link href={`/${city.slug}`} className="hover:text-sage">
@@ -357,6 +374,14 @@ export default function CityServicePage({ params }: Params) {
               {city.region} region:
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
+              {isAuthored(service.slug) && (
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="rounded-full bg-cream px-4 py-2 text-sm font-medium text-charcoal ring-1 ring-charcoal/10 transition hover:bg-leaf hover:text-white"
+                >
+                  {service.name}: full guide
+                </Link>
+              )}
               {nearby.map((n) => (
                 <Link
                   key={n.slug}
@@ -381,6 +406,16 @@ export default function CityServicePage({ params }: Params) {
                   <span className="font-semibold text-charcoal">
                     {o.shortName}
                   </span>
+                  <ArrowRight className="h-4 w-4 text-leaf transition-transform group-hover:translate-x-1" />
+                </Link>
+              ))}
+              {MAIN_ONLY_SERVICES.filter((s) => s.slug !== service.slug).map((s) => (
+                <Link
+                  key={s.slug}
+                  href={cityServiceHref(city.slug, s.slug)}
+                  className="group flex items-center justify-between rounded-2xl border border-charcoal/10 bg-cream p-5 transition hover:border-leaf hover:bg-leaf/5"
+                >
+                  <span className="font-semibold text-charcoal">{s.name}</span>
                   <ArrowRight className="h-4 w-4 text-leaf transition-transform group-hover:translate-x-1" />
                 </Link>
               ))}

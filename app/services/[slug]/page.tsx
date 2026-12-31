@@ -14,28 +14,35 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
 import LocalBody from '@/components/LocalBody';
-import { getServiceCopy } from '@/lib/local-content';
+import { getServiceCopy, hasCityServicePage } from '@/lib/local-content';
 import {
   STATE,
   STATE_ABBR,
   CITIES,
-  SERVICES,
-  getServiceBySlug,
+  ALL_SERVICES,
+  MAIN_ONLY_SERVICES,
 } from '@/lib/locations';
 
 const BASE_URL = 'https://www.tavareslandscape.com';
 
 type Params = { params: { slug: string } };
 
+const getService = (slug: string) => ALL_SERVICES.find((s) => s.slug === slug);
+/** Set only for services that have no city versions. */
+const getMainOnly = (slug: string) => MAIN_ONLY_SERVICES.find((s) => s.slug === slug);
+
 export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return ALL_SERVICES.map((s) => ({ slug: s.slug }));
 }
 
 export function generateMetadata({ params }: Params): Metadata {
-  const service = getServiceBySlug(params.slug);
+  const service = getService(params.slug);
   if (!service) return { title: 'Service Not Found' };
 
-  const title = `${service.name} in ${STATE} | Tavares Brothers Landscaping`;
+  const mainOnly = getMainOnly(service.slug);
+  const title = mainOnly
+    ? `${service.name} in ${mainOnly.baseCity}, ${STATE_ABBR} | Tavares Brothers`
+    : `${service.name} in ${STATE} | Tavares Brothers Landscaping`;
   const copy = getServiceCopy(service.slug);
   const description = copy?.meta ?? `${service.description} Professional ${service.category} across 100+ ${STATE} cities. Family-owned since 1994. Free estimates — ${business.phone}.`;
   const url = `${BASE_URL}/services/${service.slug}`;
@@ -56,19 +63,29 @@ export function generateMetadata({ params }: Params): Metadata {
 }
 
 export default function ServicePage({ params }: Params) {
-  const service = getServiceBySlug(params.slug);
+  const service = getService(params.slug);
   if (!service) notFound();
 
-  const others = SERVICES.filter((s) => s.slug !== service.slug);
+  const mainOnly = getMainOnly(service.slug);
+  const heading = mainOnly
+    ? `${service.name} in ${mainOnly.baseCity}, ${STATE_ABBR}`
+    : `${service.name} in ${STATE}`;
+  const others = ALL_SERVICES.filter((s) => s.slug !== service.slug);
   // Show a generous spread of cities for internal linking.
-  const featuredCities = CITIES.slice(0, 36);
+  // Services written town by town list those towns first, then the priority ones.
+  const rank = (slug: string) =>
+    !mainOnly ? 0 : hasCityServicePage(slug, service.slug) ? 0 : mainOnly.firstTowns.includes(slug) ? 1 : 2;
+  const written = mainOnly ? CITIES.filter((c) => rank(c.slug) === 0).length : 0;
+  const featuredCities = [...CITIES]
+    .sort((a, b) => rank(a.slug) - rank(b.slug))
+    .slice(0, Math.max(36, written));
   const copy = getServiceCopy(service.slug);
   const faqs = copy ? copy.faqs : service.faqs;
 
   const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: `${service.name} in ${STATE}`,
+    name: heading,
     serviceType: service.name,
     description: service.description,
     areaServed: { '@type': 'State', name: STATE },
@@ -88,6 +105,21 @@ export default function ServicePage({ params }: Params) {
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
+  };
+
+  const breadcrumbLd = mainOnly && {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${BASE_URL}/services` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: service.name,
+        item: `${BASE_URL}/services/${service.slug}`,
+      },
+    ],
   };
 
   const rest = (
@@ -118,7 +150,7 @@ export default function ServicePage({ params }: Params) {
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-2xl">
                 <Image
                   src={service.images[1] ?? service.images[0]}
-                  alt={`${service.shortName} project by Tavares Brothers`}
+                  alt={mainOnly ? 'Front yard lawn and planting bed by Tavares Brothers' : `${service.shortName} project by Tavares Brothers`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -170,16 +202,18 @@ export default function ServicePage({ params }: Params) {
               {service.shortName} Across {STATE}
             </h2>
             <p className="mt-2 text-charcoal/60">
-              Pick your town for local {service.name.toLowerCase()}:
+              {mainOnly
+                ? 'See the lawn and landscaping work we do in your town:'
+                : `Pick your town for local ${service.name.toLowerCase()}:`}
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
               {featuredCities.map((c) => (
                 <Link
                   key={c.slug}
-                  href={`/${c.slug}/${service.slug}`}
+                  href={hasCityServicePage(c.slug, service.slug) ? `/${c.slug}/${service.slug}` : `/${c.slug}`}
                   className="rounded-full bg-white px-4 py-2 text-sm font-medium text-charcoal ring-1 ring-charcoal/10 transition hover:bg-leaf hover:text-white"
                 >
-                  {service.shortName} in {c.name}
+                  {!hasCityServicePage(c.slug, service.slug) ? `${c.name}, ${STATE_ABBR}` : `${service.shortName} in ${c.name}`}
                 </Link>
               ))}
             </div>
@@ -194,6 +228,7 @@ export default function ServicePage({ params }: Params) {
         </section>
 
         {/* FAQ */}
+        {service.faqs.length > 0 && (
         <section className="bg-white py-16 sm:py-20">
           <div className="container-px max-w-3xl">
             <h2 className="text-center font-display text-2xl font-bold text-charcoal sm:text-3xl">
@@ -215,6 +250,7 @@ export default function ServicePage({ params }: Params) {
             </div>
           </div>
         </section>
+        )}
 
         {/* Other services */}
         <section className="bg-charcoal py-16 text-cream sm:py-20">
@@ -258,10 +294,17 @@ export default function ServicePage({ params }: Params) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
         />
 
+        {breadcrumbLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+          />
+        )}
+
         {/* Hero */}
         <HeroTop
           image={service.images[0]}
-          alt={`${service.name} by Tavares Brothers Landscaping in ${STATE}`}
+          alt={mainOnly ? `Lawn cared for by Tavares Brothers Landscaping in ${STATE}` : `${service.name} by Tavares Brothers Landscaping in ${STATE}`}
           crumbs={
             <Link
               href="/services"
@@ -272,7 +315,7 @@ export default function ServicePage({ params }: Params) {
             </Link>
           }
           tag={<><MapPin className="h-3.5 w-3.5" /> Serving 100+ cities across {STATE}</>}
-          title={`${service.name} in ${STATE}`}
+          title={heading}
           lead={copy ? copy.meta : service.description}
           note={
             service.slug === 'firewood-delivery' ? (

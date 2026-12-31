@@ -4,6 +4,7 @@ import {
   Building2,
   Home,
   Flame,
+  Sprout,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -89,6 +90,19 @@ export const services: Service[] = [
       'Healthy mowing heights for stronger turf',
       'Fully insured, dependable crews',
     ],
+  },
+  {
+    icon: Sprout,
+    title: 'Lawn Aeration & Overseeding',
+    slug: 'lawn-aeration-overseeding',
+    description:
+      'Compacted soil opened up and thin turf seeded, so the lawn comes back thicker.',
+    image: wp('gl22646323800308'),
+    imagePosition: 'center',
+    imageAlt: 'striped-green-lawn-hudson-massachusetts-tavares',
+    tagline: 'Aeration and overseeding for thin, compacted lawns.',
+    intro: [],
+    features: [],
   },
   {
     icon: Flower2,

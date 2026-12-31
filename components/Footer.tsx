@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Facebook,
   Phone,
@@ -9,13 +10,13 @@ import {
   Flower2,
   ExternalLink,
 } from 'lucide-react';
-import { business, navLinks, partner } from '@/lib/content';
+import { business, navLinks, partner, services } from '@/lib/content';
 
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-charcoal text-cream">
       <div className="container-px py-14">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
             <div className="relative h-14 w-[150px]">
@@ -56,6 +57,25 @@ export default function Footer() {
                   >
                     {link.label}
                   </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="font-display text-lg font-semibold text-sage">
+              Services
+            </h3>
+            <ul className="mt-4 space-y-2.5">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="text-sm text-cream/70 transition-colors hover:text-sage"
+                  >
+                    {s.title}
+                  </Link>
                 </li>
               ))}
             </ul>

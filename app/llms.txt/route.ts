@@ -1,12 +1,12 @@
 import { business } from '@/lib/content';
-import { STATE, CITIES, SERVICES, REGIONS } from '@/lib/locations';
+import { STATE, CITIES, ALL_SERVICES, REGIONS } from '@/lib/locations';
 
 const BASE_URL = 'https://www.tavareslandscape.com';
 
 export function GET() {
   const regionNames = Object.keys(REGIONS);
 
-  const services = SERVICES.map(
+  const services = ALL_SERVICES.map(
     (s) => `- [${s.name}](${BASE_URL}/services/${s.slug}): ${s.description}`
   ).join('\n');
 
