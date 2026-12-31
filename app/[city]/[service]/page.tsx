@@ -1,3 +1,4 @@
+import HeroTop from '@/components/HeroTop';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -177,22 +178,10 @@ export default function CityServicePage({ params }: Params) {
         />
 
         {/* Hero */}
-        <section className="relative flex min-h-[62vh] items-center overflow-hidden pt-28">
-          <div className="absolute inset-0">
-            <Image
-              src={heroImage}
-              alt={`${service.shortName} in ${city.name}, ${STATE_ABBR} by Tavares Brothers Landscaping`}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: 'center 35%' }}
-            />
-            <div className="absolute inset-0 bg-black/55" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/20" />
-          </div>
-
-          <div className="container-px relative z-10 py-16">
+        <HeroTop
+          image={heroImage}
+          alt={`${service.shortName} in ${city.name}, ${STATE_ABBR} by Tavares Brothers Landscaping`}
+          crumbs={
             <nav className="flex items-center gap-2 text-sm text-cream/75">
               <Link href={`/${city.slug}`} className="hover:text-sage">
                 {city.name}
@@ -200,36 +189,11 @@ export default function CityServicePage({ params }: Params) {
               <span>/</span>
               <span className="text-sage">{service.shortName}</span>
             </nav>
-
-            <div className="mt-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-sage">
-              <MapPin className="h-4 w-4" />
-              {city.name}, {STATE_ABBR} · {city.region}
-            </div>
-            <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
-              {service.shortName} in {city.name}, {STATE_ABBR}
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-cream/90">
-              {copy ? copy.meta : service.description}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-cream/85">
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-sage" /> Licensed &amp; insured
-              </span>
-              <span className="inline-flex items-center gap-2">
-                Family-owned since 1994
-              </span>
-            </div>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href={business.phoneHref} className="btn-primary">
-                <Phone className="h-4 w-4" />
-                Free Estimate: {business.phone}
-              </a>
-              <Link href="/#contact" className="btn-ghost">
-                Request Online
-              </Link>
-            </div>
-          </div>
-        </section>
+          }
+          tag={<><MapPin className="h-3.5 w-3.5" /> {city.name}, {STATE_ABBR} · {city.region}</>}
+          title={`${service.shortName} in ${city.name}, ${STATE_ABBR}`}
+          lead={copy ? copy.meta : service.description}
+        />
 
         {copy ? (
           <LocalBody copy={copy} />

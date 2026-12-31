@@ -32,7 +32,7 @@ export default function Contact() {
 
           <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-2xl">
             <Image
-              src="https://i0.wp.com/tavareslandscape.com/wp-content/uploads/2022/03/gl22239750167298.jpg?fit=800%2C600&ssl=1"
+              src="/assets/photos/gl22239750167298.jpg"
               alt="Professionally landscaped property in Hudson, Massachusetts by Tavares Brothers"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

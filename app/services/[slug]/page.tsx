@@ -1,3 +1,4 @@
+import HeroTop from '@/components/HeroTop';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -258,20 +259,10 @@ export default function ServicePage({ params }: Params) {
         />
 
         {/* Hero */}
-        <section className="relative flex min-h-[58vh] items-center overflow-hidden pt-28">
-          <div className="absolute inset-0">
-            <Image
-              src={service.images[0]}
-              alt={`${service.name} by Tavares Brothers Landscaping in ${STATE}`}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-black/55" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/20" />
-          </div>
-          <div className="container-px relative z-10 py-16">
+        <HeroTop
+          image={service.images[0]}
+          alt={`${service.name} by Tavares Brothers Landscaping in ${STATE}`}
+          crumbs={
             <Link
               href="/services"
               className="inline-flex items-center gap-2 text-sm font-medium text-cream/80 transition-colors hover:text-sage"
@@ -279,35 +270,21 @@ export default function ServicePage({ params }: Params) {
               <ArrowLeft className="h-4 w-4" />
               All Services
             </Link>
-            <div className="mt-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-sage">
-              <MapPin className="h-4 w-4" />
-              Serving 100+ cities across {STATE}
-            </div>
-            <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
-              {service.name} in {STATE}
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-cream/90">
-              {copy ? copy.meta : service.description}
-            </p>
-            {service.slug === 'firewood-delivery' && (
-              <div className="mt-6 inline-flex items-center gap-3 rounded-xl border-2 border-sage bg-black/50 px-5 py-3 text-base font-bold text-white sm:text-lg">
-                <span className="rounded-md bg-sage px-2 py-1 text-xs font-extrabold uppercase tracking-wider text-charcoal">
+          }
+          tag={<><MapPin className="h-3.5 w-3.5" /> Serving 100+ cities across {STATE}</>}
+          title={`${service.name} in ${STATE}`}
+          lead={copy ? copy.meta : service.description}
+          note={
+            service.slug === 'firewood-delivery' ? (
+              <div className="inline-flex items-center gap-3 rounded-xl border-2 border-sage bg-black/50 px-4 py-2 text-sm font-bold text-white sm:text-lg">
+                <span className="rounded-md bg-sage px-2 py-1 text-xs font-extrabold uppercase tracking-wider text-charcoal max-sm:hidden">
                   Firewood season
                 </span>
                 Available only in September &amp; October
               </div>
-            )}
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href={business.phoneHref} className="btn-primary">
-                <Phone className="h-4 w-4" />
-                Free Estimate: {business.phone}
-              </a>
-              <Link href="/#contact" className="btn-ghost">
-                Request Online
-              </Link>
-            </div>
-          </div>
-        </section>
+            ) : undefined
+          }
+        />
 
         {copy ? <LocalBody copy={copy} /> : rest}
       </main>

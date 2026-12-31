@@ -63,7 +63,7 @@ const businessSchema = {
   '@type': 'LandscapeService',
   name: 'Tavares Brothers Landscaping',
   image:
-    'https://i0.wp.com/tavareslandscape.com/wp-content/uploads/2022/02/logo.png',
+    'https://www.tavareslandscape.com/assets/logo.png',
   '@id': 'https://www.tavareslandscape.com',
   url: 'https://www.tavareslandscape.com',
   telephone: '+1-978-562-1048',

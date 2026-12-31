@@ -287,16 +287,13 @@ const FW = {
 
 // Real Tavares project photos (from their original gallery) reused as pools.
 const G = {
-  stripedLawn: wp('gl22646323800308', 1600, 1066),
-  frontYard: wp('gl22140658868534', 1600, 1066),
-  plantingBed: wp('gl21781636192214', 1600, 1066),
-  mulchTree: wp('gl22386899572163', 1600, 1066),
-  mulchingBed: wp('gl21690601591927', 1600, 1066),
-  boulderBed: wp('gl22263179419913', 1600, 1066),
-  crewProperty: wp('gl21518565973745', 1600, 1066),
-  spruceBed: wp('gl22239750167298', 1600, 1066),
-  spruceFlowers: wp('gl21513931495567', 1600, 1066),
-  rockGarden: wp('gl21343666269451', 1600, 1066),
+  stripedLawn: wp('gl22646323800308'),
+  frontYard: wp('gl22140658868534'),
+  plantingBed: wp('gl21781636192214'),
+  mulchingBed: wp('gl21690601591927'),
+  boulderBed: wp('gl22263179419913'),
+  spruceBed: wp('gl22239750167298'),
+  spruceFlowers: wp('gl21513931495567'),
 };
 
 export const SERVICES: SeoService[] = [
@@ -307,7 +304,7 @@ export const SERVICES: SeoService[] = [
     category: 'lawn care',
     description:
       'Weekly and bi-weekly lawn care that keeps your property looking pristine all season.',
-    images: [G.stripedLawn, pexelsLawn, G.frontYard, G.crewProperty],
+    images: [G.stripedLawn, pexelsLawn, G.frontYard, G.plantingBed],
     idealFor:
       'busy homeowners who want a consistently sharp, healthy lawn without lifting a finger',
     painPoints: [
@@ -351,7 +348,7 @@ export const SERVICES: SeoService[] = [
     category: 'lawn mowing',
     description:
       'Sharp, reliable mowing, trimming and edging that keeps your grass looking its best.',
-    images: [pexelsLawn, G.stripedLawn, G.crewProperty, G.frontYard],
+    images: [pexelsLawn, G.stripedLawn, G.plantingBed, G.frontYard],
     idealFor:
       'homeowners who want a clean, golf-course-quality cut on a dependable schedule',
     painPoints: [
@@ -395,7 +392,7 @@ export const SERVICES: SeoService[] = [
     category: 'gardening and flower care',
     description:
       'Garden design, seasonal planting and bed care that brings color to your property.',
-    images: [G.spruceFlowers, G.plantingBed, G.rockGarden, G.mulchingBed],
+    images: [G.spruceFlowers, G.plantingBed, G.boulderBed, G.mulchingBed],
     idealFor:
       'homeowners who want vibrant, healthy gardens and seasonal color without the upkeep',
     painPoints: [
@@ -439,7 +436,7 @@ export const SERVICES: SeoService[] = [
     category: 'residential landscaping',
     description:
       'Lawns, flowers, gardens and trees combined into a stunning outdoor environment for your home.',
-    images: [G.frontYard, G.boulderBed, G.mulchTree, G.plantingBed],
+    images: [G.frontYard, G.boulderBed, G.mulchingBed, G.plantingBed],
     idealFor:
       'homeowners ready to transform their yard into a space they love coming home to',
     painPoints: [
@@ -483,7 +480,7 @@ export const SERVICES: SeoService[] = [
     category: 'commercial landscaping',
     description:
       'Professional grounds maintenance that keeps businesses, HOAs and properties looking sharp year-round.',
-    images: [pexelsCommercial, G.crewProperty, G.stripedLawn, G.frontYard],
+    images: [pexelsCommercial, G.plantingBed, G.stripedLawn, G.frontYard],
     idealFor:
       'property managers, HOAs and business owners who need reliable, professional grounds care',
     painPoints: [
@@ -527,7 +524,7 @@ export const SERVICES: SeoService[] = [
     category: 'seasonal yard cleanup',
     description:
       'Thorough spring and fall cleanups that reset your property for the season ahead.',
-    images: [G.mulchingBed, G.plantingBed, G.crewProperty, G.spruceBed],
+    images: [G.mulchingBed, G.plantingBed, G.spruceBed, G.frontYard],
     idealFor:
       'homeowners who want a fresh, clean property at the start and end of every season',
     painPoints: [
@@ -571,7 +568,7 @@ export const SERVICES: SeoService[] = [
     category: 'mulching and bed edging',
     description:
       'Fresh mulch and crisp, hand-cut bed edges that make your whole landscape look finished.',
-    images: [G.mulchTree, G.boulderBed, G.mulchingBed, G.spruceBed],
+    images: [G.mulchingBed, G.boulderBed, G.spruceBed, G.frontYard],
     idealFor:
       'homeowners who want an instant, high-impact refresh to their beds and curb appeal',
     painPoints: [

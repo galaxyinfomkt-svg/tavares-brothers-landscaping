@@ -1,3 +1,4 @@
+import HeroTop from '@/components/HeroTop';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Phone, ArrowRight } from 'lucide-react';
@@ -19,18 +20,13 @@ export default function ServicesIndex() {
     <>
       <Header />
       <main>
-        <section className="bg-charcoal pt-40 pb-16 text-cream sm:pt-44 sm:pb-20">
-          <div className="container-px max-w-3xl">
-            <span className="eyebrow text-sage">Our Services</span>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">
-              Landscaping Services in {STATE}
-            </h1>
-            <p className="mt-5 text-lg text-cream/75">
-              From weekly lawn care to full property transformations — family-owned
-              and trusted across {CITIES.length}+ {STATE} cities since 1994.
-            </p>
-          </div>
-        </section>
+        <HeroTop
+          image={SERVICES[0].images[0]}
+          alt="Landscaping work by Tavares Brothers"
+          tag="Our Services"
+          title={`Landscaping Services in ${STATE}`}
+          lead={`From weekly lawn care to full property transformations — family-owned and trusted across ${CITIES.length}+ ${STATE} cities since 1994.`}
+        />
 
         <section className="bg-cream bg-leaf-texture py-16 sm:py-20">
           <div className="container-px grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

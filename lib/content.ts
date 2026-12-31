@@ -17,7 +17,7 @@ export const business = {
   serving:
     'Serving Hudson, Sudbury, Marlborough & surrounding areas in Massachusetts',
   facebook: 'https://facebook.com/TavaresBtothersLandscape',
-  logo: 'https://i0.wp.com/tavareslandscape.com/wp-content/uploads/2022/02/logo.png?fit=350%2C200&ssl=1',
+  logo: '/assets/logo.png',
   since: 1994,
 };
 
@@ -62,9 +62,9 @@ export type Service = {
   features: string[];
 };
 
-// Real Tavares Brothers photos from their original site.
-export const wp = (name: string, w = 1200, h = 900) =>
-  `https://i0.wp.com/tavareslandscape.com/wp-content/uploads/2022/03/${name}.jpg?fit=${w}%2C${h}&ssl=1`;
+// Real Tavares Brothers photos, stored in public/assets/photos. They used to be hotlinked from the
+// old WordPress site through i0.wp.com, which stopped serving most of them (403) in December 2026.
+export const wp = (name: string) => `/assets/photos/${name}.jpg`;
 
 export const services: Service[] = [
   {
@@ -118,7 +118,7 @@ export const services: Service[] = [
     slug: 'residential-landscaping',
     description:
       "Lawns, flowers, gardens, and trees — a stunning outdoor environment for your home.",
-    image: wp('gl22386899572163'),
+    image: wp('gl21690601591927'),
     imagePosition: 'center 50%',
     imageAlt: 'residential-landscaping-mulch-beds-brick-home-hudson-massachusetts-tavares',
     tagline: "Lawns, flowers, gardens and trees that transform your home.",
@@ -204,10 +204,6 @@ export const gallery: GalleryImage[] = [
     alt: 'tavares-brothers-crew-planting-garden-bed-hudson-ma',
   },
   {
-    src: wp('gl22386899572163'),
-    alt: 'mulch-bed-edging-around-tree-landscaping-hudson-ma',
-  },
-  {
     src: wp('gl21690601591927'),
     alt: 'worker-mulching-flower-bed-marlborough-ma-tavares',
   },
@@ -216,20 +212,12 @@ export const gallery: GalleryImage[] = [
     alt: 'boulder-mulch-bed-shrubs-manicured-lawn-sudbury-ma',
   },
   {
-    src: wp('gl21518565973745'),
-    alt: 'tavares-crew-landscaping-residential-property-hudson-ma',
-  },
-  {
     src: wp('gl22239750167298'),
     alt: 'mulched-spruce-shrub-bed-landscaping-hudson-ma-tavares',
   },
   {
     src: wp('gl21513931495567'),
     alt: 'worker-mulching-spruce-with-flowers-hudson-ma-tavares',
-  },
-  {
-    src: wp('gl21343666269451'),
-    alt: 'pink-flower-rock-garden-detail-marlborough-ma-tavares',
   },
 ];
 
@@ -492,7 +480,7 @@ export const posts: Post[] = [
     readTime: '6 min read',
     excerpt:
       'Mulch does far more than look tidy. Get the depth and timing wrong, though, and you can smother the plants you are trying to protect.',
-    image: wp('gl22386899572163'),
+    image: wp('gl21690601591927'),
     imageAlt: 'fresh-mulch-bed-edging-around-tree-hudson-massachusetts-tavares',
     content: [
       {

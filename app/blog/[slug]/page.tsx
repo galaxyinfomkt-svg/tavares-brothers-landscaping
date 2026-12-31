@@ -47,7 +47,7 @@ export default function BlogPostPage({ params }: Params) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    image: post.image,
+    image: post.image.startsWith("/") ? `https://www.tavareslandscape.com${post.image}` : post.image,
     datePublished: post.date,
     author: { '@type': 'Organization', name: business.name },
     publisher: { '@type': 'Organization', name: business.name },

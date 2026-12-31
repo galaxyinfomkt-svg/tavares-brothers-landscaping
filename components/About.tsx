@@ -24,7 +24,7 @@ export default function About() {
           <div className="relative">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-2xl shadow-forest/20">
               <Image
-                src="https://i0.wp.com/tavareslandscape.com/wp-content/uploads/2022/03/gl21781636192214.jpg?fit=800%2C600&ssl=1"
+                src="/assets/photos/gl21781636192214.jpg"
                 alt="Tavares Brothers team beautifying a residential garden in Hudson, MA"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

@@ -1,10 +1,11 @@
+import HeroTop from '@/components/HeroTop';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Phone, MapPin } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { business } from '@/lib/content';
-import { STATE, STATE_ABBR, CITIES, REGIONS } from '@/lib/locations';
+import { STATE, STATE_ABBR, CITIES, REGIONS, SERVICES } from '@/lib/locations';
 
 const BASE_URL = 'https://www.tavareslandscape.com';
 
@@ -27,18 +28,13 @@ export default function ServiceAreas() {
     <>
       <Header />
       <main>
-        <section className="bg-charcoal pt-40 pb-16 text-cream sm:pt-44 sm:pb-20">
-          <div className="container-px max-w-3xl">
-            <span className="eyebrow text-sage">Service Areas</span>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">
-              Landscaping Across {STATE}
-            </h1>
-            <p className="mt-5 text-lg text-cream/75">
-              We proudly serve {CITIES.length}+ cities and towns throughout{' '}
-              {STATE}. Find your community below.
-            </p>
-          </div>
-        </section>
+        <HeroTop
+          image={SERVICES[0].images[0]}
+          alt="Landscaping work by Tavares Brothers"
+          tag="Service Areas"
+          title={`Landscaping Across ${STATE}`}
+          lead={`We proudly serve ${CITIES.length}+ cities and towns throughout ${STATE}. Find your community below.`}
+        />
 
         <section className="bg-cream bg-leaf-texture py-16 sm:py-20">
           <div className="container-px space-y-12">
